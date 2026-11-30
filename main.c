@@ -3,18 +3,16 @@
 int main(void)
 {
     int n;
-    int i;
-    int sum = 0;
-    scanf("%d", &n);
-    if (n <= 0)
-    {
-        printf("NG");
+    if (scanf("%d", &n) != 1) {
         return 0;
     }
-    for (i = 1; i < n; i++)
-    {
-        sum += i;
+
+    if (n < 0) {
+        printf("NG\n");
+        return 0;
     }
-    printf("%d", sum);
+
+    long long sum = (long long)n * (n + 1LL) / 2;
+    printf("%lld\n", sum);
     return 0;
 }
